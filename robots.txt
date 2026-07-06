@@ -1,0 +1,5 @@
+# robots.txt — Freitas Marketing Local
+User-agent: *
+Allow: /
+
+Sitemap: https://www.freitasmarketinglocal.com.br/sitemap.xml

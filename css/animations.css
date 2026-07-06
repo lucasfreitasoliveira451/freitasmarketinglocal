@@ -1,0 +1,155 @@
+/* ==========================================================================
+   FREITAS MARKETING LOCAL — ANIMATIONS.CSS
+   Fade, slide, parallax leve e micro-interações.
+   As classes .reveal são aplicadas via animations.js (IntersectionObserver).
+   ========================================================================== */
+
+/* ==========================================================================
+   1. REVEAL AO ROLAR A PÁGINA (fade + slide sutil)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal--fade {
+  transform: none;
+}
+
+.reveal--left {
+  transform: translateX(-32px);
+}
+
+.reveal--right {
+  transform: translateX(32px);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ==========================================================================
+   2. PARALLAX LEVE (composição da Hero)
+   O deslocamento em si é aplicado via JS (transform: translateY),
+   aqui garantimos uma transição suave entre os frames.
+   ========================================================================== */
+.hero__visual [class*="float-card"],
+.hero__notebook,
+.hero__phone {
+  transition: transform 0.2s linear;
+}
+
+/* ==========================================================================
+   3. MICRO INTERAÇÃO NOS BOTÕES (efeito ripple sutil ao clicar)
+   ========================================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn__ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: rippleEffect 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+.btn--ghost .btn__ripple,
+.btn--outline .btn__ripple {
+  background: rgba(15, 157, 88, 0.18);
+}
+
+@keyframes rippleEffect {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   4. PULSO NO BADGE DA HERO
+   ========================================================================== */
+.badge__dot {
+  position: relative;
+}
+
+.badge__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulseDot 2.2s ease-out infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   5. HOVER: ÍCONES GANHAM VIDA NOS CARDS
+   ========================================================================== */
+.benefit-card__icon,
+.service-card__icon {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background var(--transition), color var(--transition);
+}
+
+.benefit-card:hover .benefit-card__icon,
+.service-card:hover .service-card__icon {
+  transform: translateY(-4px) rotate(-4deg);
+}
+
+.service-card:hover .service-card__icon {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* ==========================================================================
+   6. PORTFÓLIO: ZOOM SUAVE NA MÍDIA AO PASSAR O MOUSE
+   ========================================================================== */
+.portfolio-card__media {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card:hover .portfolio-card__media {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   7. ACESSIBILIDADE — RESPEITA PREFERÊNCIA DE MOVIMENTO REDUZIDO
+   (reforço específico das animações desta folha; a regra global já
+   está definida em style.css)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .badge__dot::after,
+  .btn__ripple {
+    animation: none;
+    display: none;
+  }
+
+  .hero__notebook,
+  .hero__phone,
+  .float-card {
+    animation: none;
+  }
+}

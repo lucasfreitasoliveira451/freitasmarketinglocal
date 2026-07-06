@@ -1,0 +1,376 @@
+/* ==========================================================================
+   FREITAS MARKETING LOCAL — RESPONSIVIDADE
+   Mobile-first via max-width, sobrescrevendo o layout desktop de style.css
+   Breakpoints: Notebook (1200px) / Tablet (1024px) / Tablet-pequeno (768px) / Celular (480px)
+   ========================================================================== */
+
+/* ==========================================================================
+   NOTEBOOK — até 1200px
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .hero__container {
+    gap: 32px;
+  }
+
+  .benefits__grid,
+  .services__grid,
+  .portfolio__grid {
+    gap: 20px;
+  }
+
+  .footer__container {
+    gap: 32px;
+  }
+}
+
+/* ==========================================================================
+   TABLET — até 1024px
+   ========================================================================== */
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 76px;
+  }
+
+  /* Hero: reduz composição visual, mas ainda lado a lado */
+  .hero {
+    padding-top: calc(var(--header-height) + 48px);
+  }
+
+  .hero__container {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__visual {
+    height: 380px;
+    max-width: 480px;
+    margin-inline: auto;
+    order: -1;
+  }
+
+  .hero__content {
+    text-align: center;
+  }
+
+  .hero__text {
+    margin-inline: auto;
+  }
+
+  .hero__list {
+    align-items: center;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__social-proof {
+    justify-content: center;
+  }
+
+  /* Grids passam para 2 colunas */
+  .benefits__grid,
+  .services__grid,
+  .portfolio__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+
+  .about__list li {
+    text-align: left;
+  }
+
+  .pricing__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+    gap: 32px;
+  }
+
+  .differentials__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-card--featured {
+    transform: scale(1);
+    order: -1;
+  }
+
+  .pricing-card--featured:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Timeline vira lista vertical */
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .timeline__step {
+    padding-top: 0;
+    padding-left: 48px;
+    border-top: none;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .timeline__marker {
+    top: -2px;
+    left: -18px;
+  }
+
+  .footer__container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer__brand p {
+    max-width: 420px;
+  }
+}
+
+/* ==========================================================================
+   TABLET PEQUENO / MENU MOBILE — até 768px
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Menu: esconde nav desktop e botão de header, mostra hambúrguer */
+  .nav,
+  .header .btn--header {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .header__logo-text {
+    font-size: 0.85rem;
+  }
+
+  /* Seções: reduz respiro vertical */
+  .about,
+  .benefits,
+  .services,
+  .portfolio,
+  .process,
+  .differentials,
+  .pricing,
+  .faq,
+  .cta-final {
+    padding-block: 72px;
+  }
+
+  .section-heading {
+    margin-bottom: 40px;
+  }
+
+  /* Grids em coluna única */
+  .benefits__grid,
+  .services__grid,
+  .portfolio__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Faixa de diferenciais: coluna dupla */
+  .strip__container {
+    justify-content: center;
+    gap: 20px 32px;
+  }
+
+  .strip__item {
+    flex: 1 1 40%;
+    justify-content: center;
+  }
+
+  /* Footer em coluna única */
+  .footer__container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-block: 60px 36px;
+    text-align: center;
+  }
+
+  .footer__brand {
+    align-items: center;
+  }
+
+  .footer__brand p {
+    margin-inline: auto;
+  }
+
+  .footer__location {
+    justify-content: center;
+  }
+
+  .footer__social {
+    justify-content: center;
+  }
+
+  /* WhatsApp flutuante um pouco menor */
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .whatsapp-float svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* ==========================================================================
+   CELULAR — até 480px
+   ========================================================================== */
+@media (max-width: 480px) {
+  :root {
+    --header-height: 68px;
+  }
+
+  .container {
+    width: min(100%, 92%);
+  }
+
+  /* Hero */
+  .hero {
+    padding-top: calc(var(--header-height) + 32px);
+    padding-bottom: 64px;
+  }
+
+  .hero__title {
+    font-size: 1.9rem;
+  }
+
+  .hero__text {
+    font-size: 1rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__visual {
+    height: 300px;
+  }
+
+  .hero__notebook {
+    width: 100%;
+  }
+
+  .hero__browser-content {
+    height: 160px;
+  }
+
+  .hero__phone {
+    width: 140px;
+    padding: 10px;
+  }
+
+  .hero__phone-screen {
+    min-height: 150px;
+  }
+
+  .float-card {
+    font-size: 0.7rem;
+    padding: 8px 12px;
+  }
+
+  /* Faixa de diferenciais em coluna única */
+  .strip__item {
+    flex: 1 1 100%;
+  }
+
+  .differentials__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cards e seções: menos padding */
+  .benefit-card,
+  .service-card,
+  .pricing-card {
+    padding: 26px 22px;
+  }
+
+  .pricing-card {
+    max-width: 100%;
+  }
+
+  .portfolio-card__body {
+    padding: 18px 20px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .portfolio-card__body .btn {
+    width: 100%;
+  }
+
+  /* Timeline: menos indentação */
+  .timeline__step {
+    padding-left: 38px;
+  }
+
+  /* CTA final */
+  .cta-final__title {
+    font-size: 1.7rem;
+  }
+
+  /* Menu mobile ocupa a tela quase inteira */
+  .mobile-menu {
+    width: 88%;
+    padding: 88px 24px 32px;
+  }
+
+  /* Acordeão com padding reduzido */
+  .accordion__trigger {
+    padding: 16px 18px;
+    font-size: 0.9rem;
+  }
+
+  .accordion__q-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .accordion__q-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .accordion__panel {
+    padding-inline: 18px;
+  }
+}
+
+/* ==========================================================================
+   TELAS MUITO PEQUENAS — até 360px
+   ========================================================================== */
+@media (max-width: 360px) {
+  .hero__title {
+    font-size: 1.65rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+
+  .btn--lg,
+  .btn--xl {
+    padding: 14px 24px;
+    font-size: 0.9rem;
+  }
+}
